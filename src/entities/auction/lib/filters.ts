@@ -35,7 +35,7 @@ function parseStatuses(value: unknown): AuctionStatus[] | undefined {
 export function parseFiltersFromSearch(search: Record<string, unknown>): AuctionFiltersSearch {
   return {
     page: parseNumber(search.page) ?? 1,
-    per_page: parseNumber(search.per_page) ?? 10,
+    per_page: parseNumber(search.per_page) ?? 3,
     cargo_num: typeof search.cargo_num === 'string' ? search.cargo_num : undefined,
     status: typeof search.status === 'string' ? (search.status as AuctionStatus) : undefined,
     statuses: parseStatuses(search.statuses),
@@ -71,7 +71,7 @@ export function filtersToSearchParams(filters: AuctionFiltersSearch): Record<str
 export function filtersToListRequest(filters: AuctionFiltersSearch): AuctionListRequest {
   return {
     page: filters.page ?? 1,
-    per_page: filters.per_page ?? 10,
+    per_page: filters.per_page ?? 3,
     cargo_num: filters.cargo_num ?? null,
     status: filters.status ?? null,
     statuses: filters.statuses ?? null,

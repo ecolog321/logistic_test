@@ -76,7 +76,7 @@ describe('filterAuctions', () => {
   it('filters by cargo number and price range', () => {
     const result = filterAuctions([sampleItem], {
       page: 1,
-      per_page: 10,
+      per_page: 3,
       cargo_num: 'gr-2026',
       price_from: 80000,
       price_to: 90000,
@@ -88,7 +88,7 @@ describe('filterAuctions', () => {
   it('excludes items outside loading date range', () => {
     const result = filterAuctions([sampleItem], {
       page: 1,
-      per_page: 10,
+      per_page: 3,
       loading_date_from: '2026-09-01',
     });
 

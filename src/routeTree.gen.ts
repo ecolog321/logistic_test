@@ -18,13 +18,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-
-const AuctionsAuctionUuidIndexRoute = AuctionsAuctionUuidIndexRouteImport.update({
-  id: '/auctions/$auctionUuid/',
-  path: '/auctions/$auctionUuid/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-
+const AuctionsAuctionUuidIndexRoute =
+  AuctionsAuctionUuidIndexRouteImport.update({
+    id: '/auctions/$auctionUuid/',
+    path: '/auctions/$auctionUuid/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuctionsAuctionUuidBetRoute = AuctionsAuctionUuidBetRouteImport.update({
   id: '/auctions/$auctionUuid/bet',
   path: '/auctions/$auctionUuid/bet',
@@ -36,33 +35,56 @@ export interface FileRoutesByFullPath {
   '/auctions/$auctionUuid/bet': typeof AuctionsAuctionUuidBetRoute
   '/auctions/$auctionUuid/': typeof AuctionsAuctionUuidIndexRoute
 }
-
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auctions/$auctionUuid/bet': typeof AuctionsAuctionUuidBetRoute
   '/auctions/$auctionUuid': typeof AuctionsAuctionUuidIndexRoute
 }
-
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auctions/$auctionUuid/bet': typeof AuctionsAuctionUuidBetRoute
   '/auctions/$auctionUuid/': typeof AuctionsAuctionUuidIndexRoute
 }
-
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/auctions/$auctionUuid/bet' | '/auctions/$auctionUuid/'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/auctions/$auctionUuid/bet' | '/auctions/$auctionUuid'
-  id: '__root__' | '/' | '/auctions/$auctionUuid/bet' | '/auctions/$auctionUuid/'
+  id:
+    '__root__' | '/' | '/auctions/$auctionUuid/bet' | '/auctions/$auctionUuid/'
   fileRoutesById: FileRoutesById
 }
-
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuctionsAuctionUuidBetRoute: typeof AuctionsAuctionUuidBetRoute
   AuctionsAuctionUuidIndexRoute: typeof AuctionsAuctionUuidIndexRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auctions/$auctionUuid/': {
+      id: '/auctions/$auctionUuid/'
+      path: '/auctions/$auctionUuid'
+      fullPath: '/auctions/$auctionUuid/'
+      preLoaderRoute: typeof AuctionsAuctionUuidIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auctions/$auctionUuid/bet': {
+      id: '/auctions/$auctionUuid/bet'
+      path: '/auctions/$auctionUuid/bet'
+      fullPath: '/auctions/$auctionUuid/bet'
+      preLoaderRoute: typeof AuctionsAuctionUuidBetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -70,7 +92,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuctionsAuctionUuidBetRoute: AuctionsAuctionUuidBetRoute,
   AuctionsAuctionUuidIndexRoute: AuctionsAuctionUuidIndexRoute,
 }
-
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
