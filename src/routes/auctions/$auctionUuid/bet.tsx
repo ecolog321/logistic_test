@@ -14,7 +14,7 @@ function PlaceBetPage() {
 
   return (
     <div className="page page-bet">
-      <Link to="/auctions/$auctionUuid" params={{ auctionUuid }} className="back-link">
+      <Link search={{tab:'info'}} to="/auctions/$auctionUuid" params={{ auctionUuid }} className="back-link">
         ← Назад к аукциону
       </Link>
       <h1>Установка ставки</h1>

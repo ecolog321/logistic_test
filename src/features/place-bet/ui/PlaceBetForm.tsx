@@ -49,7 +49,10 @@ export function PlaceBetForm({ auction }: PlaceBetFormProps) {
     return (
       <ErrorState
         message="Установка ставки недоступна для этого аукциона"
-        onRetry={() => void navigate({ to: '/auctions/$auctionUuid', params: { auctionUuid: auction.uuid } })}
+        onRetry={() => void navigate({
+          search:{tab:'info'},
+          to: '/auctions/$auctionUuid', 
+          params: { auctionUuid: auction.uuid } })}
       />
     );
   }
@@ -58,7 +61,10 @@ export function PlaceBetForm({ auction }: PlaceBetFormProps) {
     try {
       await mutation.mutateAsync({ price: values.price });
       toast.success('Ставка успешно установлена');
-      void navigate({ to: '/auctions/$auctionUuid', params: { auctionUuid: auction.uuid } });
+      void navigate({
+        search:{tab:'info'},
+        to: '/auctions/$auctionUuid',
+        params: { auctionUuid: auction.uuid } });
     } catch (error) {
       if (isValidationError(error) && error.validationErrors) {
         Object.entries(error.validationErrors).forEach(([field, messages]) => {
@@ -95,7 +101,7 @@ export function PlaceBetForm({ auction }: PlaceBetFormProps) {
         <Button type="submit" disabled={isSubmitting || mutation.isPending}>
           {auction.my_bet ? 'Изменить ставку' : 'Сделать ставку'}
         </Button>
-        <Link to="/auctions/$auctionUuid" params={{ auctionUuid: auction.uuid }}>
+        <Link search={{tab:'info'}} to="/auctions/$auctionUuid" params={{ auctionUuid: auction.uuid }}>
           <Button type="button" variant="ghost">
             Отмена
           </Button>

@@ -63,6 +63,7 @@ export function AuctionCard({ auction }: AuctionCardProps) {
       <header className="auction-card-header">
         <div>
           <Link
+            search={{tab:'info'}}
             to="/auctions/$auctionUuid"
             params={{ auctionUuid: auction.uuid }}
             className="auction-card-title"
